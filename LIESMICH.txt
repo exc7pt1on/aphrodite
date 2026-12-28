@@ -1,0 +1,44 @@
+HeimKI: lokale KI fuer dein Heimnetz (Windows 11 Home, ohne Docker)
+
+DATENSCHUTZ
+Die Skripte senden nichts an Claude oder Anthropic. Schluessel und Passwoerter
+entstehen auf diesem PC und bleiben hier. Bitte in den Chat nur schreiben:
+"Schritt 2 klappt" oder den Kern einer Fehlermeldung. Keine IP-Adressen,
+Benutzernamen, Schluessel, Protokolldateien oder Screenshots.
+
+VORBEREITUNG
+1. ZIP entpacken, zum Beispiel nach Dokumente\HeimKI-Skripte.
+2. Skripte bei Interesse mit dem Editor oeffnen und lesen.
+3. Im entpackten Ordner in die Adresszeile des Explorers "powershell" tippen
+   und Enter druecken. PowerShell NICHT als Administrator starten.
+   Wo noetig, fragt Windows selbst nach.
+
+SCHRITTE (jeweils eine Zeile einfuegen und warten, bis sie fertig ist)
+0. Pruefen, aendert nichts:
+   powershell -ExecutionPolicy Bypass -File .\00-Pruefen.ps1
+1. Ollama auf "nur lokal" stellen, Modelle laden (rund 21 GB):
+   powershell -ExecutionPolicy Bypass -File .\01-Ollama.ps1
+2. Open WebUI installieren, danach im Browser das Administrator-Konto anlegen:
+   powershell -ExecutionPolicy Bypass -File .\02-OpenWebUI.ps1
+3. Internet sperren und testen:
+   powershell -ExecutionPolicy Bypass -File .\03-Internet-sperren.ps1
+4. Fuer Geraete im Heimnetz oeffnen:
+   powershell -ExecutionPolicy Bypass -File .\04-Heimnetz.ps1
+
+Erst weitermachen, wenn ein Schritt ohne [FEHLER] endet.
+
+SPAETER
+Testen:         powershell -ExecutionPolicy Bypass -File .\05-Testen.ps1
+Sichern:        powershell -ExecutionPolicy Bypass -File .\06-Sichern-und-Aktualisieren.ps1
+Aktualisieren:  dieselbe Zeile mit  -Version 0.x.y  und/oder  -Modelle
+Rueckgaengig:   powershell -ExecutionPolicy Bypass -File .\99-Rueckgaengig.ps1
+
+GUT ZU WISSEN
+- Sehen weitere Konten keine Modelle, gibst du sie als Administrator in den
+  Modelleinstellungen fuer andere Nutzer frei.
+- Der PC muss laufen und du musst angemeldet sein.
+- Im Heimnetz laeuft die Verbindung noch ohne HTTPS, also unverschluesselt.
+  Bitte ein eigenes Passwort verwenden, das du nirgends sonst nutzt.
+- Am Router keine Portfreigabe fuer diesen PC einrichten.
+- Dein Personal Assistant bleibt unveraendert. Nur beim Neustart von Ollama in
+  Schritt 1 ist er kurz ohne KI. Er ist von der Internetsperre nicht erfasst.
